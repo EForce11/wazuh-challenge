@@ -1,0 +1,30 @@
+<!-- Local rules -->
+
+<!-- Modify it at your will. -->
+<!-- Copyright (C) 2015, Wazuh Inc. -->
+
+<!-- Example -->
+<group name="mimikatz,attack">
+
+  <rule id="100001" level="15">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)mimikatz</field>
+    <description>CRITICAL: Mimikatz process execution detected</description>
+    <mitre><id>T1003.001</id></mitre>
+  </rule>
+
+  <rule id="100002" level="15">
+    <if_group>sysmon_event11</if_group>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)mimikatz</field>
+    <description>CRITICAL: Mimikatz file creation detected</description>
+    <mitre><id>T1003</id></mitre>
+  </rule>
+
+  <rule id="100003" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(mimikatz|sekurlsa|bypass.*mimikatz)</field>
+    <description>CRITICAL: Suspicious PowerShell - mimikatz execution</description>
+    <mitre><id>T1059.001</id></mitre>
+  </rule>
+
+</group>

@@ -1,0 +1,6 @@
+*.exe
+*.pem
+*.key
+client.keys
+authd.pass
+.env

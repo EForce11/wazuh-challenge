@@ -1,0 +1,5 @@
+<!-- Windows agent ossec.conf içindeki <ossec_config> bloğuna eklenir -->
+<localfile>
+  <location>Microsoft-Windows-Sysmon/Operational</location>
+  <log_format>eventchannel</log_format>
+</localfile>
